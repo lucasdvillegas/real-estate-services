@@ -73,9 +73,132 @@ const initHeaderShadow = () => {
     window.addEventListener('scroll', update, { passive: true });
 };
 
+const initListing = () => {
+    const form = document.querySelector('[data-filter-form]');
+    const results = document.getElementById('property-results');
+
+    if (!form || !results) {
+        return;
+    }
+
+    const clearLink = form.querySelector('[data-clear-filters]');
+    let inFlight = null;
+
+    const buildUrl = () => {
+        const url = new URL(form.action, window.location.origin);
+
+        new FormData(form).forEach((value, key) => {
+            if (typeof value === 'string' && value !== '') {
+                url.searchParams.set(key, value);
+            }
+        });
+
+        return url;
+    };
+
+    // Keeps the controls in sync with the URL (pagination, back/forward, "Limpiar").
+    const fillForm = (url) => {
+        form.querySelectorAll('[data-filter]').forEach((field) => {
+            const value = url.searchParams.get(field.name) ?? '';
+
+            if (field.type === 'radio') {
+                field.checked = field.value === value;
+            } else {
+                field.value = value;
+            }
+        });
+    };
+
+    const syncClearLink = () => {
+        if (!clearLink) {
+            return;
+        }
+
+        const hasFilters = [...form.querySelectorAll('[data-filter]')].some((field) =>
+            field.type === 'radio'
+                ? field.checked && field.value !== ''
+                : field.value !== '',
+        );
+
+        clearLink.classList.toggle('hidden', !hasFilters);
+    };
+
+    const load = async (url, { push = true, scroll = false } = {}) => {
+        inFlight?.abort();
+        inFlight = new AbortController();
+
+        results.setAttribute('aria-busy', 'true');
+        results.classList.add('opacity-60');
+
+        try {
+            const response = await fetch(url, {
+                headers: { 'X-Partial': 'listing' },
+                signal: inFlight.signal,
+            });
+
+            if (!response.ok) {
+                throw new Error(response.statusText);
+            }
+
+            results.innerHTML = await response.text();
+
+            if (push) {
+                window.history.pushState({}, '', url.toString());
+            }
+
+            fillForm(url);
+
+            if (scroll) {
+                results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        } catch (error) {
+            // On any failure (network, abrupt abort included) fall back to a
+            // normal navigation so the listing always stays usable.
+            if (error.name !== 'AbortError') {
+                window.location.assign(url.toString());
+            }
+        } finally {
+            results.removeAttribute('aria-busy');
+            results.classList.remove('opacity-60');
+            syncClearLink();
+        }
+    };
+
+    form.addEventListener('change', (event) => {
+        if (!event.target.matches('[data-filter]')) {
+            return;
+        }
+
+        load(buildUrl());
+    });
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        load(buildUrl());
+    });
+
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[data-listing-link]');
+
+        if (!link) {
+            return;
+        }
+
+        event.preventDefault();
+        load(new URL(link.href), { scroll: link.dataset.scroll === 'true' });
+    });
+
+    window.addEventListener('popstate', () => {
+        load(new URL(window.location.href), { push: false });
+    });
+
+    syncClearLink();
+};
+
 const boot = () => {
     initMobileMenu();
     initHeaderShadow();
+    initListing();
 };
 
 if (document.readyState === 'loading') {

@@ -51,7 +51,7 @@
                     de principio a fin.
                 </p>
 
-                <a href="{{ url('/propiedades') }}" class="btn mt-5">
+                <a href="{{ route('site.properties.index') }}" class="btn mt-5">
                     Ver propiedades
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="size-4" aria-hidden="true">
                         <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
@@ -182,7 +182,7 @@
                     formas de vivir.
                 </p>
 
-                <a href="{{ url('/nosotros') }}" class="btn mt-8">
+                <a href="{{ route('about') }}" class="btn mt-8">
                     Conocenos
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="size-4" aria-hidden="true">
                         <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
@@ -209,7 +209,7 @@
                     comprar o alquilar.
                 </p>
 
-                <a href="{{ url('/propiedades') }}" class="btn mt-4">Ver todas</a>
+                <a href="{{ route('site.properties.index') }}" class="btn mt-4">Ver todas</a>
             </div>
         </div>
 
@@ -225,6 +225,7 @@
                 @foreach ($properties as $property)
                     <x-site.property-card
                         :property="$property"
+                        :href="route('site.properties.index')"
                         :ratio="match (true) {
                             $loop->index % 6 === 1 => 'aspect-[3/4]',
                             $loop->index % 6 === 2 => 'aspect-square',

@@ -21,9 +21,9 @@
 
         @php
             $navItems = [
-                ['label' => 'Inicio', 'href' => url('/'), 'active' => request()->is('/')],
-                ['label' => 'Propiedades', 'href' => url('/propiedades'), 'active' => request()->is('propiedades*')],
-                ['label' => 'Nosotros', 'href' => url('/nosotros'), 'active' => request()->is('nosotros*')],
+                ['label' => 'Inicio', 'href' => route('home'), 'active' => request()->routeIs('home')],
+                ['label' => 'Propiedades', 'href' => route('site.properties.index'), 'active' => request()->routeIs('site.properties.index')],
+                ['label' => 'Nosotros', 'href' => route('about'), 'active' => request()->routeIs('about')],
                 ['label' => 'Contacto', 'href' => url('/').'#contacto', 'active' => false],
             ];
         @endphp

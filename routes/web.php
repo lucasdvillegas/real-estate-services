@@ -6,10 +6,12 @@ use App\Http\Controllers\PropertyFeatureController;
 use App\Http\Controllers\PropertyStatusController;
 use App\Http\Controllers\PropertyTypeController;
 use App\Http\Controllers\Site\HomeController;
+use App\Http\Controllers\Site\PropertyController as HomePropertyController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::view('nosotros', 'site.about')->name('about');
+Route::get('propiedades', [HomePropertyController::class, 'index'])->name('site.properties.index');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');

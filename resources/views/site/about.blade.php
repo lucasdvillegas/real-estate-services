@@ -167,7 +167,7 @@
             </p>
 
             <div class="mt-8 flex flex-wrap gap-3">
-                <a href="{{ url('/propiedades') }}" class="btn">
+                <a href="{{ route('site.properties.index') }}" class="btn">
                     Ver propiedades
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="size-4" aria-hidden="true">
                         <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
