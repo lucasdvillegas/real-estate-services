@@ -12,19 +12,11 @@
         </a>
     </div>
 @else
-    <div class="[&>*]:mb-5 sm:columns-2 lg:columns-3">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($properties as $property)
-            {{-- Staggered ratios keep the masonry rhythm used on the home page. --}}
             <x-site.property-card
                 :property="$property"
-                :ratio="match (true) {
-                    $loop->index % 6 === 1 => 'aspect-[3/4]',
-                    $loop->index % 6 === 2 => 'aspect-square',
-                    $loop->index % 6 === 3 => 'aspect-square',
-                    $loop->index % 6 === 5 => 'aspect-[3/4]',
-                    default => 'aspect-[4/5]',
-                }"
-                class="break-inside-avoid"
+                :href="route('site.properties.show', $property->slug)"
             />
         @endforeach
     </div>

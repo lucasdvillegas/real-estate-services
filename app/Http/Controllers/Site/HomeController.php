@@ -17,6 +17,7 @@ class HomeController extends Controller
             ->with([
                 'propertyType',
                 'images',
+                'propertyFeatures',
                 'operations.operationType',
                 'operations.propertyStatus',
             ])

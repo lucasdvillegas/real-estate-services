@@ -24,6 +24,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Input } from "@/components/ui/input";
 
 import InputError from "@/components/InputError.vue";
+import FeatureIcon from "@/components/FeatureIcon.vue";
 
 import type { PropertyFeatureType } from "@/types/propertyFeature";
 
@@ -124,7 +125,13 @@ const onSubmit = handleSubmit((values) => {
                                 :key="propertyFeatureItem.id"
                                 :value="propertyFeatureItem.id.toString()"
                             >
-                                {{ propertyFeatureItem.name }}
+                                <div class="flex items-center gap-2">
+                                    <FeatureIcon
+                                        :name="propertyFeatureItem.icon"
+                                        class="size-4 text-muted-foreground"
+                                    />
+                                    <span>{{ propertyFeatureItem.name }}</span>
+                                </div>
                             </SelectItem>
                         </SelectContent>
                     </Select>

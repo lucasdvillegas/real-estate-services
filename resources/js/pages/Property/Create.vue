@@ -55,7 +55,7 @@ const props = defineProps<{
     propertyStatuses: PropertyStatus[];
     currencies: Currency[];
     operationTypes: OperationType[];
-    propertyFeatures: Array<{ id: number; code: string; name: string }>;
+    propertyFeatures: Array<{ id: number; code: string; name: string; icon?: string | null }>;
 }>();
 
 const saving = ref(false);

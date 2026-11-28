@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 Route::view('nosotros', 'site.about')->name('about');
 Route::get('propiedades', [HomePropertyController::class, 'index'])->name('site.properties.index');
+Route::get('propiedades/{property:slug}', [HomePropertyController::class, 'show'])->name('site.properties.show');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');

@@ -44,7 +44,7 @@ class PropertyController extends Controller
             'propertyStatuses' => PropertyStatus::query()->orderBy('name')->get(['code', 'name']),
             'currencies' => Currency::query()->orderBy('code')->get(['code', 'name']),
             'operationTypes' => OperationType::query()->orderBy('name')->get(['id', 'code', 'name']),
-            'propertyFeatures' => PropertyFeature::query()->orderBy('name')->get(['id', 'code', 'name']),
+            'propertyFeatures' => PropertyFeature::query()->orderBy('name')->get(['id', 'code', 'name', 'icon']),
         ]);
     }
 
@@ -115,7 +115,7 @@ class PropertyController extends Controller
             'propertyStatuses' => PropertyStatus::query()->orderBy('name')->get(['code', 'name']),
             'currencies' => Currency::query()->orderBy('code')->get(['code', 'name']),
             'operationTypes' => OperationType::query()->orderBy('name')->get(['id', 'code', 'name']),
-            'propertyFeatures' => PropertyFeature::query()->orderBy('name')->get(['id', 'code', 'name']),
+            'propertyFeatures' => PropertyFeature::query()->orderBy('name')->get(['id', 'code', 'name', 'icon']),
             'operations' => $operations->map(fn($operation) => [
                 'operation_type_id' => $operation->operation_type_id,
                 'price' => $operation->price,

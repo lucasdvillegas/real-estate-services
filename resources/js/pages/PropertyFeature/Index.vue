@@ -6,6 +6,7 @@ import { toast } from "vue-sonner";
 
 import DataTablePagination from "@/components/DataTablePagination.vue";
 import DeleteActionButton from "@/components/DeleteActionButton.vue";
+import FeatureIcon from "@/components/FeatureIcon.vue";
 import { Input } from "@/components/ui/input";
 
 import {
@@ -118,6 +119,7 @@ const deleteItem = (id: number) => {
             <Table>
                 <TableHeader>
                     <TableRow>
+                        <TableHead class="px-4 py-2">Icono</TableHead>
                         <TableHead class="px-4 py-2">Nombre</TableHead>
                         <TableHead class="px-4 py-2">Código</TableHead>
                         <TableHead class="pr-4 text-right">Acciones</TableHead>
@@ -129,6 +131,12 @@ const deleteItem = (id: number) => {
                         v-for="item in props.propertyFeatures.data"
                         :key="item.id"
                     >
+                        <TableCell class="px-4 py-2">
+                            <FeatureIcon
+                                :name="item.icon"
+                                class="size-4 text-muted-foreground"
+                            />
+                        </TableCell>
                         <TableCell class="px-4 py-2">{{ item.name }}</TableCell>
                         <TableCell class="px-4 py-2">{{ item.code }}</TableCell>
                         <TableCell>

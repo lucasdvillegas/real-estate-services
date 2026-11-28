@@ -28,6 +28,7 @@ class PropertyController extends Controller
             ->with([
                 'propertyType',
                 'images',
+                'propertyFeatures',
                 'operations.operationType',
                 'operations.propertyStatus',
             ])
@@ -58,6 +59,22 @@ class PropertyController extends Controller
                 'tipo' => $propertyType?->code,
             ],
         ]);
+    }
+
+    /**
+     * Public property detail page.
+     */
+    public function show(Property $property): View
+    {
+        $property->load([
+            'propertyType',
+            'images' => fn ($query) => $query->orderBy('sort_order'),
+            'propertyFeatures',
+            'operations.operationType',
+            'operations.propertyStatus',
+        ]);
+
+        return view('site.properties.show', ['property' => $property]);
     }
 
     /**

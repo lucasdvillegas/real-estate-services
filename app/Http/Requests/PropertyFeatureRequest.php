@@ -29,7 +29,12 @@ class PropertyFeatureRequest extends FormRequest
                 'max:255',
                 Rule::unique('property_features', 'code')->ignore(is_string($propertyFeature) ? $propertyFeature : data_get($propertyFeature, 'id')),
             ],
+
+            'icon' => [
+                'nullable',
+                'string',
+                Rule::in(array_keys(config('feature-icons'))),
+            ],
         ];
     }
-
 }

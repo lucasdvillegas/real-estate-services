@@ -1,6 +1,5 @@
 @props([
     'property',
-    'ratio' => 'aspect-[4/5]',
     'href' => null,
 ])
 
@@ -14,13 +13,15 @@
         ? $operation->currency.' '.number_format((float) $operation->price, 0, ',', '.')
         : 'Consultar precio';
 
-    // Without a link (no detail page yet) the card renders as a plain article.
+    $features = $property->propertyFeatures;
+
+    // Without a link the card renders as a plain article.
     $tag = $href ? 'a' : 'article';
 @endphp
 
 <{{ $tag }}
     @if ($href) href="{{ $href }}" @endif
-    {{ $attributes->merge(['class' => 'group relative block overflow-hidden rounded-4xl bg-surface-alt ' . $ratio]) }}
+    {{ $attributes->merge(['class' => 'group relative block aspect-[4/5] overflow-hidden rounded-4xl bg-surface-alt']) }}
 >
     <img
         src="{{ $image }}"
@@ -29,22 +30,36 @@
         loading="lazy"
     >
 
-    <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"></div>
+    {{-- Stronger scrim: the photo underneath can be very light. --}}
+    <div class="absolute inset-0 bg-linear-to-t from-ink/90 from-15% via-ink/45 via-45% to-ink/0"></div>
 
     <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
         <div class="min-w-0">
-            <p class="text-[11px] font-medium tracking-[0.18em] text-white/70 uppercase">
+            <p class="text-[11px] font-medium tracking-[0.18em] text-white/85 uppercase">
                 {{ $property->propertyType?->name }}
                 @if ($operation?->propertyStatus)
-                    <span class="mx-1 text-white/40">·</span>{{ $operation->propertyStatus->name }}
+                    <span class="mx-1 text-white/50">·</span>{{ $operation->propertyStatus->name }}
                 @endif
             </p>
 
-            <h3 class="mt-1.5 truncate text-lg font-medium text-white">
+            <h3 class="mt-1.5 truncate text-lg font-medium text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                 {{ $property->title }}
             </h3>
 
-            <p class="mt-1 text-sm text-white/75">{{ $price }}</p>
+            <p class="mt-1 text-sm text-white/90">{{ $price }}</p>
+
+            @if ($features->isNotEmpty())
+                <ul class="mt-3 flex flex-wrap items-end gap-x-4 gap-y-2">
+                    @foreach ($features as $feature)
+                        <li class="flex flex-col items-center gap-1 text-white/90">
+                            <x-site.feature-icon :icon="$feature->icon" :code="$feature->code" class="size-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]" />
+                            <span class="text-xs leading-none font-medium">
+                                {{ (int) ($feature->pivot->quantity ?? 1) }}
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
 
         @if ($href)

@@ -6,6 +6,7 @@ import { toast } from "vue-sonner";
 import * as yup from "yup";
 
 import InputError from "@/components/InputError.vue";
+import FeatureIconPicker from "@/components/FeatureIconPicker.vue";
 import { Button } from "@/components/ui/button";
 import {
     Card,
@@ -34,9 +35,14 @@ defineOptions({
 
 const saving = ref(false);
 
+const props = defineProps<{
+    icons: Array<{ name: string; label: string }>;
+}>();
+
 const schema = yup.object({
     name: yup.string().required().label("Nombre"),
     code: yup.string().required().label("Código"),
+    icon: yup.string().nullable().label("Icono"),
 });
 
 const { handleSubmit, defineField, errors, setErrors } = useForm({
@@ -44,29 +50,35 @@ const { handleSubmit, defineField, errors, setErrors } = useForm({
     initialValues: {
         name: "",
         code: "",
+        icon: null,
     },
 });
 
 const [name] = defineField("name");
 const [code] = defineField("code");
+const [icon] = defineField("icon");
 
 const submit = handleSubmit((values) => {
     saving.value = true;
 
-    router.post(propertyFeatureRoutes.store.url(), values, {
-        preserveScroll: true,
-        onSuccess: () => {
-            toast.success("PropertyFeature creado correctamente");
+    router.post(
+        propertyFeatureRoutes.store.url(),
+        { ...values, icon: values.icon || null },
+        {
+            preserveScroll: true,
+            onSuccess: () => {
+                toast.success("PropertyFeature creado correctamente");
+            },
+            onError: (errors) => {
+                setErrors(errors);
+                toast.error("Error al intentar crear el PropertyFeature");
+                console.log(errors);
+            },
+            onFinish: () => {
+                saving.value = false;
+            },
         },
-        onError: (errors) => {
-            setErrors(errors);
-            toast.error("Error al intentar crear el PropertyFeature");
-            console.log(errors);
-        },
-        onFinish: () => {
-            saving.value = false;
-        },
-    });
+    );
 });
 </script>
 
@@ -97,6 +109,11 @@ const submit = handleSubmit((values) => {
                         <Label for="code">Código</Label>
                         <Input id="code" v-model="code" />
                         <InputError :message="errors.code" />
+                    </div>
+                    <div class="grid gap-2">
+                        <Label>Icono</Label>
+                        <FeatureIconPicker v-model="icon" :icons="props.icons" />
+                        <InputError :message="errors.icon" />
                     </div>
                 </div>
             </form>

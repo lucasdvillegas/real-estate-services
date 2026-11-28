@@ -195,10 +195,37 @@ const initListing = () => {
     syncClearLink();
 };
 
+const initGallery = () => {
+    const gallery = document.querySelector('[data-gallery]');
+
+    if (!gallery) {
+        return;
+    }
+
+    const main = gallery.querySelector('[data-gallery-main]');
+    const thumbs = [...gallery.querySelectorAll('[data-gallery-thumb]')];
+
+    if (!main || thumbs.length < 2) {
+        return;
+    }
+
+    thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+            main.src = thumb.dataset.src;
+
+            thumbs.forEach((item) => {
+                item.classList.toggle('border-ink', item === thumb);
+                item.classList.toggle('border-transparent', item !== thumb);
+            });
+        });
+    });
+};
+
 const boot = () => {
     initMobileMenu();
     initHeaderShadow();
     initListing();
+    initGallery();
 };
 
 if (document.readyState === 'loading') {

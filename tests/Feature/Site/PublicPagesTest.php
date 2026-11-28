@@ -52,3 +52,19 @@ test('properties page filters by operation', function () {
         ->assertSee('Casa en venta - Palermo')
         ->assertDontSee('Casa en alquiler - Belgrano');
 });
+
+test('property detail page renders', function () {
+    $propertyType = PropertyType::factory()->create(['name' => 'Casa', 'code' => 'casa']);
+    $property = Property::factory()->create([
+        'title' => 'Casa con jardin',
+        'property_type_id' => $propertyType->id,
+    ]);
+
+    $this->get(route('site.properties.show', $property->slug))
+        ->assertOk()
+        ->assertSee('Casa con jardin');
+});
+
+test('unknown property slug returns a 404', function () {
+    $this->get('/propiedades/no-existe')->assertNotFound();
+});

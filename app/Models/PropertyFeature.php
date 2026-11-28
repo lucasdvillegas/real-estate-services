@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use Database\Factories\PropertyFeatureFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class PropertyFeature extends Model
 {
-    /** @use HasFactory<\Database\Factories\PropertyFeatureFactory> */
+    /** @use HasFactory<PropertyFeatureFactory> */
     use HasFactory;
 
     protected $table = 'property_features';
@@ -16,6 +17,7 @@ class PropertyFeature extends Model
     protected $fillable = [
         'name',
         'code',
+        'icon',
     ];
 
     public function properties(): BelongsToMany

@@ -2,17 +2,17 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\PropertyFeature;
+use Illuminate\Database\Seeder;
 
 class PropertyFeatureSeeder extends Seeder
 {
     public function run(): void
     {
-        PropertyFeature::factory()->create(['name' => 'Cochera', 'code' => 'cochera']);
-        PropertyFeature::factory()->create(['name' => 'Piscina', 'code' => 'piscina']);
-        PropertyFeature::factory()->create(['name' => 'Balcón', 'code' => 'balcon']);
-        PropertyFeature::factory()->create(['name' => 'Patio', 'code' => 'patio']);
-        PropertyFeature::factory()->create(['name' => 'Parrilla', 'code' => 'parrilla']);
+        PropertyFeature::factory()->create(['name' => 'Cochera', 'code' => 'cochera', 'icon' => 'car']);
+        PropertyFeature::factory()->create(['name' => 'Piscina', 'code' => 'piscina', 'icon' => 'waves']);
+        PropertyFeature::factory()->create(['name' => 'Balcón', 'code' => 'balcon', 'icon' => 'fence']);
+        PropertyFeature::factory()->create(['name' => 'Patio', 'code' => 'patio', 'icon' => 'trees']);
+        PropertyFeature::factory()->create(['name' => 'Parrilla', 'code' => 'parrilla', 'icon' => 'flame']);
     }
 }

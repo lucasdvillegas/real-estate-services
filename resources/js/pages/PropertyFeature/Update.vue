@@ -6,6 +6,7 @@ import { toast } from 'vue-sonner';
 import * as yup from 'yup';
 
 import InputError from '@/components/InputError.vue';
+import FeatureIconPicker from '@/components/FeatureIconPicker.vue';
 import { Button } from '@/components/ui/button';
 import {
     Card,
@@ -35,6 +36,7 @@ defineOptions({
 
 const props = defineProps<{
     propertyFeature: PropertyFeature;
+    icons: Array<{ name: string; label: string }>;
 }>();
 
 const saving = ref(false);
@@ -42,6 +44,7 @@ const saving = ref(false);
 const schema = yup.object({
     name: yup.string().required().label('Nombre'),
     code: yup.string().required().label('Código'),
+    icon: yup.string().nullable().label('Icono'),
 });
 
 const { handleSubmit, defineField, errors, setErrors } = useForm({
@@ -49,18 +52,20 @@ const { handleSubmit, defineField, errors, setErrors } = useForm({
     initialValues: {
         name: props.propertyFeature.name,
         code: props.propertyFeature.code,
+        icon: props.propertyFeature.icon ?? null,
     },
 });
 
 const [name] = defineField('name');
 const [code] = defineField('code');
+const [icon] = defineField('icon');
 
 const submit = handleSubmit((values) => {
     saving.value = true;
 
     router.put(
         propertyFeatureRoutes.update.url(props.propertyFeature.id),
-        values,
+        { ...values, icon: values.icon || null },
         {
             preserveScroll: true,
             onSuccess: () => {
@@ -106,6 +111,11 @@ const submit = handleSubmit((values) => {
                         <Label for="code">Código</Label>
                         <Input id="code" v-model="code" />
                         <InputError :message="errors.code" />
+                    </div>
+                    <div class="grid gap-2">
+                        <Label>Icono</Label>
+                        <FeatureIconPicker v-model="icon" :icons="props.icons" />
+                        <InputError :message="errors.icon" />
                     </div>
                 </div>
             </form>

@@ -2,21 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\PropertyFeature;
 use App\Http\Requests\PropertyFeatureRequest;
+use App\Models\PropertyFeature;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class PropertyFeatureController extends Controller
-{   
+{
     /**
      * Display a listing of the resource.
      */
     public function index(): Response
     {
         return Inertia::render('PropertyFeature/Index', [
-            'propertyFeatures' => PropertyFeature::latest()->paginate(10)
+            'propertyFeatures' => PropertyFeature::latest()->paginate(10),
         ]);
     }
 
@@ -25,7 +25,9 @@ class PropertyFeatureController extends Controller
      */
     public function create(): Response
     {
-        return Inertia::render('PropertyFeature/Create');
+        return Inertia::render('PropertyFeature/Create', [
+            'icons' => $this->iconOptions(),
+        ]);
     }
 
     /**
@@ -48,6 +50,7 @@ class PropertyFeatureController extends Controller
     {
         return Inertia::render('PropertyFeature/Update', [
             'propertyFeature' => $propertyFeature,
+            'icons' => $this->iconOptions(),
         ]);
     }
 
@@ -80,5 +83,16 @@ class PropertyFeatureController extends Controller
         return redirect()
             ->route('propertyFeatures.index')
             ->with('success', 'Característica eliminada correctamente.');
+    }
+
+    /**
+     * Icons offered by the panel picker.
+     */
+    private function iconOptions(): array
+    {
+        return collect(config('feature-icons'))
+            ->map(fn (string $label, string $name) => ['name' => $name, 'label' => $label])
+            ->values()
+            ->all();
     }
 }
